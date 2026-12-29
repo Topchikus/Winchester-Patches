@@ -19,7 +19,7 @@ $sha=foreach($id in 'ds','re'){
         $title='RE5';$plugin='RE5Fix.asi';$live="$root/obj/re5live/RE5Fix.asi"
         $notices='RE5Fix-MIT.txt','RE5Fix-Licenses.txt','mINI.txt','safetyhook.txt','Zycore.txt','Zydis.txt'
     }
-    $name="Winchester-$title-0.1.3.zip"
+    $name=if($id -eq "re"){"Winchester-RE5-0.1.3-r2.zip"}else{"Winchester-DS2-0.1.3.zip"}
     $path=Join-Path "$root/dist" $name
     $old=[IO.Compression.ZipFile]::OpenRead($inputZip)
     $out=[IO.Compression.ZipFile]::Open($path,[IO.Compression.ZipArchiveMode]::Create)

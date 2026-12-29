@@ -6,9 +6,9 @@
 |---|---|---|---|
 | Life is Strange (2015) | [Enhanced v7.1.1 Beta, Topchikus](https://github.com/Topchikus/Life-is-Strange-Enhanced/releases/tag/v7.1.1) | 2304417, DX9 | [Winchester-LiS-0.1.3.zip](https://github.com/Topchikus/Winchester-Patches/releases/download/v0.1.3/Winchester-LiS-0.1.3.zip) |
 | Darksiders II Deathinitive Edition | [DS2Fix 1.1.0, Salijoghli](https://github.com/Salijoghli/DS2Fix/releases/tag/v1.1.0) | 852291, стандартная ветка | [Winchester-DS2-0.1.3.zip](https://github.com/Topchikus/Winchester-Patches/releases/download/v0.1.3/Winchester-DS2-0.1.3.zip) |
-| Resident Evil 5 | [RE5Fix 1.0.5, Lyall](https://codeberg.org/Lyall/RE5Fix/releases/tag/1.0.5) | 11465250, DX9 1.0.0.129 | [Winchester-RE5-0.1.3.zip](https://github.com/Topchikus/Winchester-Patches/releases/download/v0.1.3/Winchester-RE5-0.1.3.zip) |
+| Resident Evil 5 | [RE5Fix 1.0.5, Lyall](https://codeberg.org/Lyall/RE5Fix/releases/tag/1.0.5) | 11465250, DX9 1.0.0.129 | [Winchester-RE5-0.1.3-r2.zip](https://github.com/Topchikus/Winchester-Patches/releases/download/v0.1.3/Winchester-RE5-0.1.3-r2.zip) |
 
-Устанавливайте через Winchester 0.1.3 при закрытой игре. В DS2 и RE5 для панели требуется запущенный Winchester и оконный режим или окно без рамки. F2 открывает Winchester, F5 сохраняет настройки. В DS2 клавиша F10 открывает отдельное меню разработчика. Для RE5 используйте одиночную игру. Перед сетевой игрой удалите патч.
+Устанавливайте через Winchester 0.1.3 при закрытой игре. В DS2 и RE5 для панели требуется запущенный Winchester и оконный режим или окно без рамки. F2 открывает Winchester, F5 сохраняет настройки. В DS2 клавиша F10 открывает отдельное меню разработчика. Для RE5 используйте одиночную игру и пакет **r2**. В этой редакции на время Reset устройству возвращается его исходная таблица методов. Ранее в одном тестовом процессе произошёл сбой при вызове Reset. После изменения прошло 50 переключений в десяти запусках теста. Перед сетевой игрой удалите патч.
 
 [Life is Strange](modules/lis/README.md) использует адаптер D3D9. В ней по F2 доступны настройка изображения с предпросмотром, ультраширокий режим и субтитры. Исправления файлов игры создаются локально. Изменения разрешения вступают в силу после перезапуска.
 

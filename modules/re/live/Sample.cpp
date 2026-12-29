@@ -12,7 +12,7 @@
 #define LOG_ERROR(...)
 #include "config.h"
 namespace Screen {void CalculateAspectRatio(int,int,bool){}}
-int main(){
+int main(int argc,char** argv){
     using namespace WinchesterDisplay;
     Start(); InstallVideo();
     if(!data||Config::GameplayFOVMult!=1.f||Config::FPSCap!=120.f)return 2;
@@ -24,14 +24,21 @@ int main(){
     p.BackBufferWidth=960;p.BackBufferHeight=540;p.PresentationInterval=D3DPRESENT_INTERVAL_IMMEDIATE;
     IDirect3DDevice9* d=nullptr;
     if(FAILED(api->CreateDevice(0,D3DDEVTYPE_HAL,wnd,D3DCREATE_HARDWARE_VERTEXPROCESSING,&p,&d)))return 4;
+    const bool repeat=argc==2&&std::string(argv[1])=="--repeat";
     int changes=0,passed=0;
     for(int i=0;i<1800;i++){
         MSG msg{};
         while(PeekMessage(&msg,nullptr,0,0,PM_REMOVE))DispatchMessage(&msg);
+        if(repeat&&data[11]&&data[8]==data[10]){
+            if(data[9]<0)return 10;
+            if(changes==5){passed=1;break;}
+            data[7]=changes%2?(1600<<16)|900:(1280<<16)|720;
+            InterlockedIncrement(data+8);
+        }
         d->Clear(0,nullptr,D3DCLEAR_TARGET,0xff161616,1,0);
         auto hr=d->Present(nullptr,nullptr,nullptr,nullptr);
         if(hr==D3DERR_DEVICELOST){
-            if(changes==2)continue; // Ignore the third request. Expect window rollback.
+            if(!repeat&&changes==2)continue; // Ignore the third request. Expect window rollback.
             if(d->TestCooperativeLevel()!=D3DERR_DEVICENOTRESET||FAILED(d->Reset(&p)))return 5;
             IDirect3DSurface9* bb=nullptr;
             if(FAILED(d->GetBackBuffer(0,0,D3DBACKBUFFER_TYPE_MONO,&bb)))return 6;
@@ -44,5 +51,6 @@ int main(){
     }
     RECT rect{};GetClientRect(wnd,&rect);
     d->Release();api->Release();DestroyWindow(wnd);
+    if(repeat)return passed&&changes==5?0:11;
     return passed&&changes==2&&rect.right==1600&&rect.bottom==900?0:9;
 }

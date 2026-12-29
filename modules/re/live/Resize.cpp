@@ -17,6 +17,8 @@ namespace {
 SafetyHookInline createDevice;
 SafetyHookVmt deviceTable;
 SafetyHookVm present, reset, cooperative;
+const IDirect3DDevice9Vtbl* originalTable=nullptr;
+const IDirect3DDevice9Vtbl* activeTable=nullptr;
 HWND window=nullptr;
 DWORD owner=0;
 LONG seen=0, target=0;
@@ -70,7 +72,14 @@ void Begin(IDirect3DDevice9* device,LONG seq,LONG requested){
     if(!moved)Finish(-1);
 }
 HRESULT WINAPI OnReset(IDirect3DDevice9* device,D3DPRESENT_PARAMETERS* p){
-    if(!p||GetCurrentThreadId()!=owner)return reset.stdcall<HRESULT>(device,p);
+    if(!p||GetCurrentThreadId()!=owner||device->lpVtbl!=activeTable)return reset.stdcall<HRESULT>(device,p);
+    // Windows compatibility wrappers can rely on their own COM dispatch table
+    // during Reset. Give the device back for the entire native reset cycle.
+    deviceTable.remove(device);
+    if(device->lpVtbl!=originalTable){
+        windowed=false;data[11]=0;if(target)Finish(-1);
+        return reset.stdcall<HRESULT>(device,p);
+    }
     const bool resizing=target&&windowed&&p->Windowed&&!changed;
     auto before=*p;
     if(resizing){
@@ -78,14 +87,19 @@ HRESULT WINAPI OnReset(IDirect3DDevice9* device,D3DPRESENT_PARAMETERS* p){
         p->BackBufferHeight=target&65535;
         changed=true;
     }
-    HRESULT hr=reset.stdcall<HRESULT>(device,p);
+    HRESULT hr=device->lpVtbl->Reset(device,p);
     if(FAILED(hr)&&resizing){
         *p=before;Finish(-2);
         // A rejected size must not turn a recoverable mode change into a fatal
         // game error. Retry the original request once if the device is ready.
-        HRESULT state=cooperative.stdcall<HRESULT>(device);
-        if(state==D3D_OK||state==D3DERR_DEVICENOTRESET)hr=reset.stdcall<HRESULT>(device,p);
+        HRESULT state=device->lpVtbl->TestCooperativeLevel(device);
+        if(state==D3D_OK||state==D3DERR_DEVICENOTRESET)hr=device->lpVtbl->Reset(device,p);
     }
+    if(device->lpVtbl!=originalTable){
+        windowed=false;data[11]=0;if(target)Finish(-1);
+        return hr;
+    }
+    deviceTable.apply(device);
     if(SUCCEEDED(hr)){
         windowed=!!p->Windowed;data[11]=windowed;
         LONG size=Measure(device);
@@ -136,6 +150,7 @@ HRESULT WINAPI OnCreate(IDirect3D9* api,UINT adapter,D3DDEVTYPE type,HWND focus,
     DWORD pid=0;GetWindowThreadProcessId(hwnd,&pid);
     RECT client{};
     if(pid!=GetCurrentProcessId()||GetAncestor(hwnd,GA_ROOT)!=hwnd||!GetClientRect(hwnd,&client)||client.right<640||client.bottom<480)return hr;
+    originalTable=(*device)->lpVtbl;
     auto table=SafetyHookVmt::create(*device);
     if(!table)return hr;
     auto a=table->hook_method(offsetof(IDirect3DDevice9Vtbl,Present)/sizeof(void*),OnPresent);
@@ -143,6 +158,7 @@ HRESULT WINAPI OnCreate(IDirect3D9* api,UINT adapter,D3DDEVTYPE type,HWND focus,
     auto c=table->hook_method(offsetof(IDirect3DDevice9Vtbl,TestCooperativeLevel)/sizeof(void*),OnCooperative);
     if(!a||!b||!c)return hr;
     deviceTable=std::move(*table);
+    activeTable=(*device)->lpVtbl;
     present=std::move(*a);reset=std::move(*b);cooperative=std::move(*c);
     window=hwnd;owner=GetCurrentThreadId();windowed=true;
     return hr;
