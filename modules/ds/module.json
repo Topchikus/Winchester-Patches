@@ -1,0 +1,24 @@
+{
+  "id": "ds",
+  "app": 388410,
+  "name": "Darksiders II Deathinitive Edition",
+  "exe": "Darksiders2.exe",
+  "build": "852291",
+  "hash": "5580738EF70BC5BBCC72D7DC4A9C319956CD14DBFEF6F9DBEC54C1B5D97799FB",
+  "patch": "DS2Fix",
+  "version": "1.1.0",
+  "author": "Salijoghli",
+  "source": "https://github.com/Salijoghli/DS2Fix/releases/tag/v1.1.0",
+  "ru": "F2 открывает Winchester в окне или без рамки. F5 применяет камеру, FPS, масштаб рендера, HUD и субтитры. Смена разрешения экспериментальная, после загрузки подождите 15 секунд. Для обучения начните с 60 FPS. Есть изменения игрового процесса.",
+  "en": "Use F2 in windowed or borderless mode. F5 applies camera, FPS, render scale, HUD and subtitles. Live resizing is experimental. Wait 15 seconds after loading. Start the tutorial at 60 FPS. Includes gameplay changes.",
+  "history": "Salijoghli 1.1.0 + Winchester 0.1.3 · DirectX 9 / Vulkan · x64",
+  "files": [
+    "dinput8.dll",
+    "DS2Fix.ini",
+    "DS2Fix/dxvk/d3d9.dll",
+    "DS2Fix/dxvk/dxvk.conf",
+    "DS2Fix/dxvk/LICENSE.txt"
+  ],
+  "url": "https://github.com/Salijoghli/DS2Fix/releases/download/v1.1.0/DS2Fix.zip",
+  "digest": "D452AE65237EC95A41EE19B5699292ADC1851B659AB6063BF859821C41194737"
+}

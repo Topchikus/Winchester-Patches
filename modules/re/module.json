@@ -1,0 +1,23 @@
+{
+  "id": "re", "offline": true,
+  "app": 21690,
+  "name": "Resident Evil 5",
+  "exe": "re5dx9.exe",
+  "build": "11465250",
+  "hash": "751726F0EC8BD01C00B037AF8AE64CDF0BC5CC5B9025F3F4D782EF6F66E04E26",
+  "patch": "RE5Fix",
+  "version": "1.0.5",
+  "author": "Lyall",
+  "source": "https://codeberg.org/Lyall/RE5Fix/releases/tag/1.0.5",
+  "ru": "Только одиночная игра. Перед сетевой игрой удалите патч. В оконном режиме откройте F2 и нажмите F5 для применения FOV, лимита FPS и разрешения. Смена разрешения экспериментальная. Откройте F2 повторно для проверки размера кадра.",
+  "en": "Single player only. Uninstall before online play. In windowed mode use F2, then F5 to apply FOV, FPS cap and resolution. Live resizing is experimental. Reopen F2 to check the frame size.",
+  "history": "Lyall 1.0.5 + Winchester 0.1.3 · Direct3D 9 · x86",
+  "files": [
+    "dinput8.dll",
+    "RE5Fix.asi",
+    "RE5Fix.ini"
+  ],
+  "url": "https://codeberg.org/Lyall/RE5Fix/releases/download/1.0.5/RE5Fix_1.0.5.zip",
+  "digest": "9421BC7876443CC3F0A2553A3AC1B0B1E6C55E56E053B3FB6A260084108D6FA8"
+}
+
