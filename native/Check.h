@@ -30,3 +30,16 @@ inline bool matchesFile(const std::wstring& path,const wchar_t* expected) {
     for(int i=0;i<32;i++)swprintf_s(result+2*i,3,L"%02X",unsigned(digest[i]));
     return _wcsicmp(result,expected)==0;
 }
+inline bool compatible(const wchar_t* exe) {
+    std::wstring root(exe);
+    for(int i=0;i<3;i++){
+        auto n=root.rfind(L'\\');if(n==std::wstring::npos)return false;
+        root.resize(n);
+    }
+    auto ini=root+L"\\Winchester.ini";wchar_t key[72]={};
+    GetPrivateProfileStringW(L"View",L"Exe",L"",key,72,ini.c_str());
+    if(!matchesFile(exe,key))return false;
+    GetPrivateProfileStringW(L"View",L"Host",L"",key,72,ini.c_str());
+    return matchesFile(root+L"\\Winchester.Host.exe",key)&&
+        matchesFile(root+L"\\LifeIsStrangeGame\\CookedPCConsoleFinal\\ExampleGame.upk",L"2694ccdd315cd8b9a9abff18b8038a7a658414ea59b3ef9992e4085120c2175c");
+}
