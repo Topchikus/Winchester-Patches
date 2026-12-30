@@ -1,6 +1,6 @@
 # Project Winchester
 
-[**Скачать Winchester 0.2.0 для Windows x64**](https://github.com/Topchikus/Winchester-Patches/releases/download/v0.2.0/Winchester-0.2.0-win-x64.zip) · [Релизы](https://github.com/Topchikus/Winchester-Patches/releases) · [Контрольные суммы](SHA256SUMS.txt)
+[**Скачать Winchester 0.3.0 для Windows x64**](https://github.com/Topchikus/Winchester-Patches/releases/download/v0.3.0/Winchester-0.3.0-win-x64.zip) · [Релизы](https://github.com/Topchikus/Winchester-Patches/releases) · [Контрольные суммы](SHA256SUMS.txt)
 
 Бесплатный лаунчер для установки, настройки и удаления исправлений Steam-игр. Распакуйте ZIP в доступную для записи папку и запустите **Winchester.exe**. Оставьте рядом папку docs. Для запуска нужен [.NET Desktop Runtime 10 x64](https://dotnet.microsoft.com/download/dotnet/10.0).
 
@@ -8,9 +8,21 @@
 
 Крестик отправляет Winchester в трей. Щелчок по значку открывает окно, команда «Выход» в контекстном меню закрывает программу. В «Настройках» можно включить запуск вместе с Windows. По умолчанию он выключен.
 
-В LiS, DS2 и RE5 нажмите **F2**, затем **P**. Выберите «Ультраширокий 21∶9», «Качество» или «Производительность» и нажмите **F5**. Для каждой игры есть ещё три слота со своими именами. **F6** отменяет несохранённые изменения, **I** открывает масштаб, непрозрачность, цвет и экспериментальное управление XInput. В LiS клавиша **B** переключает настройки предпросмотра изображения.
+В Detroit, LiS, DS2 и RE5 нажмите **F2**, затем **P**. Выберите «Ультраширокий 21∶9», «Качество» или «Производительность» и нажмите **F5**. Для каждой игры есть ещё три слота со своими именами. **F6** отменяет несохранённые изменения, **I** открывает масштаб, непрозрачность, цвет и экспериментальное управление XInput. В LiS клавиша **B** переключает настройки предпросмотра изображения.
 
 ![Профили Darksiders II в тестовой панели 0.2.0](docs/profiles.png)
+
+### Detroit и бенчмарк
+
+В Detroit один раз запустите и закройте игру, чтобы она создала GraphicOptions.JSON. Для Steam BuildID 12158144 Winchester распознаёт штатную библиотеку Vulkan и прежний DetroitEnhanced 0.1.0. При замене подтверждённого модуля старые DLL и INI сохраняются. Команда «Удалить патч» возвращает их. Копия vulkan-1.dll.de_backup остаётся на месте.
+
+Оставьте лаунчер открытым или в трее. В окне игры нажмите **F2**, выберите ультраширокий режим и положение HUD, нажмите **F5**. Изменения лимита FPS, VSync, масштаба рендера и резкости CAS вступят в силу при следующем запуске. Режимы выше 60 FPS экспериментальные. [Настройки панели](docs/detroit.png) · [Модуль и исходники](https://github.com/Topchikus/Winchester-Patches/tree/v0.3.0/modules/detroit).
+
+**F4** запускает 60-секундный замер в Detroit, LiS, DS2 и RE5 с модулями Winchester 0.3.0. Для DS2 и RE5 включите «Настройки без перезапуска». Если F4 назначена меню, поменяйте его клавишу. Во время замера держите игру в фокусе. Повторное нажатие F4 отменяет замер.
+
+В карточке игры откройте «Бенчмарк». Для сравнения повторите тот же маршрут с другими настройками. График показывает FPS по секундам. В таблице видны средний FPS, 1% Low, среднее время кадра и 99-й процентиль. Winchester измеряет интервалы между успешными вызовами выдачи кадров. Физическое время вывода монитором не измеряется. CSV и JSON хранятся локально. Кнопка внизу открывает папку замеров.
+
+Для Detroit проверены расчёты геометрии, замена модуля и восстановление на копии. Для F4 выполнен 60-секундный синтетический прогон. Проверка F2, F4 и F5 в игровых сценах ещё нужна.
 
 ### Обновления
 
@@ -27,11 +39,12 @@ Winchester проверяет обновления при запуске и за
 
 | Игра | Основа | Сборка Steam | Пакет |
 |---|---|---|---|
-| Life is Strange (2015) | [Enhanced v7.1.1 Beta, Topchikus](https://github.com/Topchikus/Life-is-Strange-Enhanced/releases/tag/v7.1.1) | 2304417, DX9 | [Winchester-LiS-0.1.3.zip](https://github.com/Topchikus/Winchester-Patches/releases/download/v0.1.3/Winchester-LiS-0.1.3.zip) |
-| Darksiders II Deathinitive Edition | [DS2Fix 1.1.0, Salijoghli](https://github.com/Salijoghli/DS2Fix/releases/tag/v1.1.0) | 852291, стандартная ветка | [Winchester-DS2-0.1.3.zip](https://github.com/Topchikus/Winchester-Patches/releases/download/v0.1.3/Winchester-DS2-0.1.3.zip) |
-| Resident Evil 5 | [RE5Fix 1.0.5, Lyall](https://codeberg.org/Lyall/RE5Fix/releases/tag/1.0.5) | 11465250, DX9 1.0.0.129 | [Winchester-RE5-0.1.3-r2.zip](https://github.com/Topchikus/Winchester-Patches/releases/download/v0.1.3/Winchester-RE5-0.1.3-r2.zip) |
+| Detroit: Become Human | [DetroitEnhanced, Topchikus](modules/detroit/README.md) | 12158144, Vulkan | [Winchester-Detroit-0.3.0.zip](https://github.com/Topchikus/Winchester-Patches/releases/download/v0.3.0/Winchester-Detroit-0.3.0.zip) |
+| Life is Strange (2015) | [Enhanced v7.1.1 Beta, Topchikus](https://github.com/Topchikus/Life-is-Strange-Enhanced/releases/tag/v7.1.1) | 2304417, DX9 | [Winchester-LiS-0.3.0.zip](https://github.com/Topchikus/Winchester-Patches/releases/download/v0.3.0/Winchester-LiS-0.3.0.zip) |
+| Darksiders II Deathinitive Edition | [DS2Fix 1.1.0, Salijoghli](https://github.com/Salijoghli/DS2Fix/releases/tag/v1.1.0) | 852291, стандартная ветка | [Winchester-DS2-0.3.0.zip](https://github.com/Topchikus/Winchester-Patches/releases/download/v0.3.0/Winchester-DS2-0.3.0.zip) |
+| Resident Evil 5 | [RE5Fix 1.0.5, Lyall](https://codeberg.org/Lyall/RE5Fix/releases/tag/1.0.5) | 11465250, DX9 1.0.0.129 | [Winchester-RE5-0.3.0.zip](https://github.com/Topchikus/Winchester-Patches/releases/download/v0.3.0/Winchester-RE5-0.3.0.zip) |
 
-Устанавливайте через Winchester при закрытой игре. В DS2 и RE5 для панели требуется запущенный Winchester и оконный режим или окно без рамки. F2 открывает Winchester, F5 сохраняет настройки. В DS2 клавиша F10 открывает отдельное меню разработчика. Для RE5 используйте одиночную игру и пакет **r2**. В этой редакции на время Reset устройству возвращается его исходная таблица методов. Ранее в одном тестовом процессе произошёл сбой при вызове Reset. После изменения прошло 50 переключений в десяти запусках теста. Перед сетевой игрой удалите патч.
+Устанавливайте через Winchester при закрытой игре. В Detroit, DS2 и RE5 для панели требуется запущенный Winchester и оконный режим или окно без рамки. F2 открывает Winchester, F5 сохраняет настройки. В DS2 клавиша F10 открывает отдельное меню разработчика. Для RE5 используйте одиночную игру и пакет **r3**. В этой редакции на время Reset устройству возвращается его исходная таблица методов. Ранее в одном тестовом процессе произошёл сбой при вызове Reset. После изменения прошло 50 переключений в десяти запусках теста. Перед сетевой игрой удалите патч.
 
 [Life is Strange](modules/lis/README.md) использует адаптер D3D9. В ней по F2 доступны настройка изображения с предпросмотром, ультраширокий режим и субтитры. Исправления файлов игры создаются локально. Изменения разрешения вступают в силу после перезапуска.
 
@@ -43,6 +56,6 @@ Winchester проверяет обновления при запуске и за
 
 ## Сборка модулей
 
-В Windows с PowerShell 7, Git, Visual Studio с C++ x86/x64, Windows SDK, CMake и Ninja выполните `./build.ps1`. Скрипт загружает закреплённые версии upstream и собирает расширения DS2 и RE5. Для LiS выполните `./build-lis.ps1 -EnhancedSource C:\src\Life-is-Strange-Enhanced` с локальной копией указанной в таблице версии Enhanced. Для компиляции шейдера требуется fxc из Windows SDK. Готовые архивы и SHA-256 находятся в `dist/`. Контрольные суммы опубликованных архивов указаны в [SHA256SUMS.txt](SHA256SUMS.txt). Побайтовое совпадение при локальной пересборке зависит от компилятора, путей и даты.
+В Windows с PowerShell 7, Git, Visual Studio с C++ x86/x64, Windows SDK, CMake и Ninja выполните `./build.ps1`. Скрипт загружает закреплённые версии upstream и собирает расширения Detroit, DS2 и RE5. Для LiS выполните `./build-lis.ps1 -EnhancedSource C:\src\Life-is-Strange-Enhanced` с локальной копией указанной в таблице версии Enhanced. Для компиляции шейдера требуется fxc из Windows SDK. Готовые архивы и SHA-256 находятся в `dist/`. Контрольные суммы опубликованных архивов указаны в [SHA256SUMS.txt](SHA256SUMS.txt). Побайтовое совпадение при локальной пересборке зависит от компилятора, путей и даты.
 
 Права на исходные проекты принадлежат их авторам. Для Enhanced действуют условия автора исходного проекта. Лицензии и уведомления DS2Fix и RE5Fix находятся в [licenses](licenses/) и в ZIP. Сборки Winchester поддерживаются отдельно от проектов авторов.

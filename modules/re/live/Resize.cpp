@@ -7,6 +7,7 @@
 #include <utility>
 #include <safetyhook.hpp>
 #include "Live.h"
+#include "FrameStream.h"
 #include "screen.h"
 
 // Only the windowed primary D3D9 device. No desktop display change, external
@@ -118,6 +119,7 @@ HRESULT WINAPI OnCooperative(IDirect3DDevice9* device){
 }
 HRESULT WINAPI OnPresent(IDirect3DDevice9* device,const RECT* from,const RECT* to,HWND overrideWindow,const RGNDATA* dirty){
     auto hr=present.stdcall<HRESULT>(device,from,to,overrideWindow,dirty);
+    if(hr==D3D_OK&&GetCurrentThreadId()==owner)WinchesterFrames::Present(unsigned(data[6])>>16,unsigned(data[6])&65535);
     if(hr!=D3D_OK||GetCurrentThreadId()!=owner||!windowed||IsIconic(window))return hr;
     if(!data[11]&&Measure(device))data[11]=1;
     if(!target){

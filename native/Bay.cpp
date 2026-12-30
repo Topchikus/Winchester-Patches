@@ -3,6 +3,7 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <d3d9.h>
+#include "FrameStream.h"
 #include <new>
 #include <cmath>
 extern "C" IMAGE_DOS_HEADER __ImageBase;
@@ -80,7 +81,9 @@ struct Device final: Wrapper<IDirect3DDevice9> {
     #include "Backdrop.inc"
     HRESULT STDMETHODCALLTYPE Present(const RECT* a,const RECT* b,HWND w,const RGNDATA* r) override{
         screen.draw(inner);
-        return inner->Present(a,b,w,r);
+        auto hr=inner->Present(a,b,w,r);
+        if(hr==D3D_OK)WinchesterFrames::Present();
+        return hr;
     }
     HRESULT STDMETHODCALLTYPE DrawPrimitive(D3DPRIMITIVETYPE t,UINT v,UINT n) override{
         return inner->DrawPrimitive(t,v,n);

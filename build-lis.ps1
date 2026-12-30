@@ -18,7 +18,7 @@ try{
  & "$root/native/build.cmd"
  if($LASTEXITCODE){throw 'Renderer build failed'}
 }finally{Pop-Location}
-$name='Winchester-LiS-0.1.3.zip'
+$name='Winchester-LiS-0.3.0.zip'
 $archivePath=Join-Path "$root/dist" $name
 $zip=[IO.Compression.ZipFile]::Open($archivePath,[IO.Compression.ZipArchiveMode]::Create)
 try{

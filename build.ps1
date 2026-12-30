@@ -2,6 +2,8 @@ param([string]$DS2Source,[string]$RE5Source,[string]$Archives,[switch]$PackageOn
 $ErrorActionPreference='Stop'
 $root=$PSScriptRoot
 if(!$PackageOnly){
+    & "$root/modules/detroit/engine/scripts/build.bat"
+    if($LASTEXITCODE){throw 'Detroit build failed'}
     & "$root/modules/ds/live/build.ps1" -Source $DS2Source
     & "$root/modules/re/live/build.ps1" -Source $RE5Source
 }
@@ -19,7 +21,7 @@ $sha=foreach($id in 'ds','re'){
         $title='RE5';$plugin='RE5Fix.asi';$live="$root/obj/re5live/RE5Fix.asi"
         $notices='RE5Fix-MIT.txt','RE5Fix-Licenses.txt','mINI.txt','safetyhook.txt','Zycore.txt','Zydis.txt'
     }
-    $name=if($id -eq "re"){"Winchester-RE5-0.1.3-r2.zip"}else{"Winchester-DS2-0.1.3.zip"}
+    $name="Winchester-$title-0.3.0.zip"
     $path=Join-Path "$root/dist" $name
     $old=[IO.Compression.ZipFile]::OpenRead($inputZip)
     $out=[IO.Compression.ZipFile]::Open($path,[IO.Compression.ZipArchiveMode]::Create)
@@ -38,5 +40,20 @@ $sha=foreach($id in 'ds','re'){
     }finally{$out.Dispose();$old.Dispose()}
     (Get-FileHash $path).Hash+'  '+$name
 }
+$name='Winchester-Detroit-0.3.0.zip'
+$path=Join-Path "$root/dist" $name
+$out=[IO.Compression.ZipFile]::Open($path,[IO.Compression.ZipArchiveMode]::Create)
+try{
+    $files=@{
+        'DetroitEnhanced.ini'='modules/detroit/DetroitEnhanced.ini'
+        'README.md'='modules/detroit/README.md'
+        'licenses/Vulkan-Headers-MIT.txt'='licenses/Vulkan-Headers-MIT.txt'
+        'vulkan-1.dll'='obj/detroit/vulkan-1.dll'
+    }
+    foreach($key in $files.Keys){
+        [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($out,"$root/$($files[$key])",$key)
+    }
+}finally{$out.Dispose()}
+$sha+=((Get-FileHash $path).Hash+'  '+$name)
 $sha|Set-Content "$root/dist/SHA256SUMS.txt" -Encoding ascii
 $sha

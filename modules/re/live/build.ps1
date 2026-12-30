@@ -21,6 +21,7 @@ try{
     Copy-Item "$PSScriptRoot\Live.h" src -Force
     Copy-Item "$PSScriptRoot\Resize.cpp" src -Force
     Copy-Item "$root\native\Check.h" src -Force
+    Copy-Item "$root\native\FrameStream.h" src -Force
     $build=(Get-Content "$PSScriptRoot\..\module.json" -Encoding UTF8 -Raw|ConvertFrom-Json).hash
     if($build -notmatch '^[A-F0-9]{64}$'){throw 'Invalid target hash'}
     $entry=Get-Content 'src\dllmain.cpp' -Raw -Encoding utf8

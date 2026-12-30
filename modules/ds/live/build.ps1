@@ -27,6 +27,13 @@ try{
  $src=$src.Replace('diag::Install(g_dir);','diag::Install(g_dir); WinchesterDS::Install();')
  [IO.File]::WriteAllText($file,"namespace WinchesterDS { void Install(); }`n"+$src)
  Copy-Item "$PSScriptRoot\WinchesterDS.cpp" ds-src\src -Force
+ Copy-Item "$root\native\FrameStream.h" ds-src\src -Force
+ $present="$dir\ds-src\src\d3d9hook.cpp"
+ $text=Get-Content $present -Raw -Encoding utf8
+ $anchor='HRESULT hr = g_Present(device, src, dst, wnd, dirty);'
+ if(!$text.Contains($anchor)){throw 'Unknown DS2 presentation routine'}
+ $body=$text.Replace($anchor,$anchor+' if(hr==D3D_OK){unsigned width=0,height=0; d3d9hook::BackBufferSize(width,height); WinchesterFrames::Present(width,height);}')
+ [IO.File]::WriteAllText($present,"#include `"FrameStream.h`"`n"+$body)
  $res="$dir\ds-src\src\fixes\resolution.cpp"
  $code=Get-Content -LiteralPath $res -Encoding utf8 -Raw
  if(!$code.Contains('i.available = g_setResAddr != 0;')){throw 'Wrong DS2Fix resolution status'}
