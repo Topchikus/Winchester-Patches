@@ -1,0 +1,15 @@
+{
+  "id": "tme",
+  "version": "",
+  "files": [],
+  "app": 1180660,
+  "name": "Tell Me Why",
+  "exe": "TME-Win64-Shipping.exe",
+  "build": "5726698",
+  "patch": "Ultrawide + FOV",
+  "author": "Rose",
+  "source": "https://community.pcgamingwiki.com/files/file/1976-tell-me-why-ultrawide-fix-fov-changer/",
+  "ru": "Внешняя утилита Rose снимает боковые полосы и меняет поле зрения. Выберите её EXE после распаковки архива автора. Запустите игру, затем утилиту и используйте указанные в ней клавиши. Отдельные сцены и меню могут сохранить полосы.",
+  "en": "Rose’s external utility removes side bars and adjusts FOV. Select its EXE after unpacking the original archive. Start the game, open the utility and use its own shortcuts. Some scenes and menus may retain bars.",
+  "history": "Rose · 1.0 · Ultrawide / FOV"
+}

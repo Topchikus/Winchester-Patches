@@ -1,0 +1,15 @@
+{
+  "id": "sector",
+  "version": "",
+  "files": [],
+  "app": 29900,
+  "name": "Dark Sector",
+  "exe": "DS.exe",
+  "build": "3698",
+  "patch": "Dark Sector",
+  "author": "Digital Extremes",
+  "source": "https://www.pcgamingwiki.com/wiki/Dark_Sector",
+  "ru": "Исследование совместимости. Для ширины больше 2048 пикселей описан риск чёрного экрана, на широких экранах возможна обрезка кадра по вертикали. Начните с 1920×1080. Проверка конфигурации работает только на чтение. Патча пока нет.",
+  "en": "Compatibility research. Widths above 2048 pixels have been reported to cause a black screen. Wider displays may lose vertical FOV. Try 1920×1080 first. Configuration inspection is read-only. No patch yet.",
+  "history": "Steam · DS.cfg · FOV / 21∶9"
+}
